@@ -1,0 +1,18 @@
+{
+  "name": "Wireless Mechanical Keyboard",
+  "description": "Compact 75% hot-swappable mechanical keyboard with RGB backlighting and tactile brown switches.",
+  "price": 4999.00,
+  "stockQuantity": 25,
+  "category": "Electronics",
+  "imageUrl": "https://example.com/images/wireless-keyboard.jpg"
+}
+
+{
+  "name": "Ergonomic Mesh Office Chair",
+  "description": "Adjustable lumbar support office chair with breathable mesh back, 3D armrests, and tilt-lock mechanism.",
+  "price": 12499.00,
+  "stockQuantity": 0,
+  "category": "Furniture",
+  "imageUrl": "https://example.com/images/ergonomic-office-chair.jpg",
+  "active": false
+}

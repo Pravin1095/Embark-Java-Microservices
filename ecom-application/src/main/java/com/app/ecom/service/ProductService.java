@@ -7,7 +7,9 @@ import com.app.ecom.repository.ProductRepository;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
+import java.util.List;
 import java.util.Optional;
+import java.util.stream.Collectors;
 
 @Service
 public class ProductService {
@@ -29,16 +31,34 @@ return mapToProductResponse(savedProduct);
         });
     }
 
+    public List<ProductResponse> getAllProducts() {
+        List<Product> products = productRepository.findByActiveTrue();
+        return products.stream().map(this::mapToProductResponse).toList();
+    }
+
+    public boolean deleteProduct(Long id) {
+        return productRepository.findById(id).map((p)->{
+            p.setActive(false);
+            productRepository.save(p);
+            return true;
+        }).orElse(false);
+    }
+
+public List<ProductResponse> searchProducts(String keyword){
+        return productRepository.searchProducts(keyword).stream().map(this::mapToProductResponse).collect(Collectors.toList());
+}
+
     private ProductResponse mapToProductResponse(Product savedProduct) {
-        ProductResponse productResponse = new ProductResponse();
-        productResponse.setCategory(savedProduct.getCategory());
-        productResponse.setDescription(savedProduct.getDescription());
-        productResponse.setName(savedProduct.getName());
-        productResponse.setId(savedProduct.getId());
-        productResponse.setPrice(savedProduct.getPrice());
-        productResponse.setActive(savedProduct.getActive());
-        productResponse.setImageUrl(savedProduct.getImageUrl());
-        productResponse.setStockQuantity(savedProduct.getStockQuantity());
+        ProductResponse productResponse = new ProductResponse(savedProduct.getId(),savedProduct.getName(),savedProduct.getDescription(),savedProduct.getPrice(),savedProduct.getStockQuantity(),savedProduct.getCategory(),savedProduct.getImageUrl(),savedProduct.getActive()); // implemented dTO with record
+
+//        productResponse.category(savedProduct.getCategory());
+//        productResponse.description(savedProduct.getDescription());
+//        productResponse.setName(savedProduct.getName());
+//        productResponse.setId(savedProduct.getId());
+//        productResponse.setPrice(savedProduct.getPrice());
+//        productResponse.setActive(savedProduct.getActive());
+//        productResponse.setImageUrl(savedProduct.getImageUrl());
+//        productResponse.setStockQuantity(savedProduct.getStockQuantity());
         return productResponse;
     }
 
@@ -50,6 +70,7 @@ return mapToProductResponse(savedProduct);
         product.setImageUrl(productRequest.getImageUrl());
         product.setStockQuantity(productRequest.getStockQuantity());
     }
+
 
 
 }
