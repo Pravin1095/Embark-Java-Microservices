@@ -24,6 +24,7 @@ private User user;
     @JoinColumn(name="product-id", referencedColumnName = "id")
 private Product product;
 private BigDecimal price;
+private Integer quantity;
 
 @CreationTimestamp
 private LocalDateTime createdAt;
