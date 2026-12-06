@@ -10,9 +10,11 @@ import com.app.ecom.repository.UserRepository;
 import jakarta.transaction.Transactional;
 import lombok.AllArgsConstructor;
 import lombok.RequiredArgsConstructor;
+import org.springframework.http.ResponseEntity;
 import org.springframework.stereotype.Service;
 
 import java.math.BigDecimal;
+import java.util.List;
 import java.util.Optional;
 
 //@AllArgsConstructor //This generates constructor for all fields
@@ -68,5 +70,11 @@ public class CartService {
             return true;
         }
         return false;
+    }
+
+    public List<CartItem> fetchCartItems(String userId) {
+        return userRepository.findById(Long.valueOf(userId)).map(cartItemRepository::findByUser).orElseGet(List::of);
+
+
     }
 }
